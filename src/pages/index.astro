@@ -1,0 +1,162 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/newsreader';
+import '../styles/site.css';
+import Icon from '../components/Icon.astro';
+import Skyline from '../components/Skyline.astro';
+import { Content, frontmatter as cv } from '../content/cv.md';
+const current = cv.companies[0];
+const roles = cv.companies.flatMap(company => company.roles.map(role => ({ ...role, company: company.name })));
+const nav = ['Overview','Selected work','Experience','Skills','Education','Contact'];
+const href = label => '#' + label.toLowerCase().replaceAll(' ', '-');
+const title = cv.name + ' · ' + current.roles[0].title + ' at ' + current.name;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content="Phien Pham’s engineering portfolio and CV. AI delivery, evaluation, backend architecture, and engineering leadership in Ho Chi Minh City, Vietnam."/>
+  <link rel="canonical" href={Astro.site} />
+  <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+  <script is:inline>
+    try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to profile</a>
+  <header>
+    <div class="wrap flex items-center justify-between">
+      <a href="#overview" class="brand flex items-center gap-3"><img width="39" height="39" src="/mark.svg" alt="" />Personal Wiki</a>
+      <nav aria-label="Sections" id="sections">
+        {nav.map((label,i)=><a href={href(label)} aria-current={i===0?'location':undefined}>{label}</a>)}
+      </nav>
+      <div class="tools flex items-center gap-3">
+        <button id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false"><Icon name="moon" size={20}/><Icon name="sun" size={21}/></button>
+        <button class="print flex items-center gap-2" id="print"><Icon name="print" size={17}/>Print CV</button>
+        <button id="menu" class="icon-button" aria-expanded="false" aria-controls="sections" aria-label="Navigation menu"><Icon name="menu" size={24}/><Icon name="close" size={24}/></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="overview" tabindex="-1" class="grid items-center">
+      <div>
+        <h1>{cv.name}</h1>
+        <p class="job">{current.roles[0].title} at <a href="#engineering-manager">{current.name}</a></p>
+        <p class="location flex items-center gap-2"><Icon name="location" size={16}/>{cv.location}<span>·</span>{cv.workMode}</p>
+        <div class="bio"><Content /></div>
+        <div class="profiles flex gap-3">
+          {cv.profiles.map(p=><a href={p.url} class="flex items-center gap-2"><Icon name={p.icon} size={18}/>{p.label}<Icon name="external" size={14}/></a>)}
+        </div>
+      </div>
+      <Skyline />
+    </section>
+
+    <section id="selected-work">
+      <h2>Selected work</h2>
+      <div class="cards grid md:grid-cols-2">
+        {cv.work.map(item=>{
+          const role = roles.find(r=>r.work===item.id);
+          return <details id={item.id}>
+            <summary>
+              <span class="tile"><Icon name={item.icon} size={24}/></span>
+              <span class="card-text">
+                <strong>{item.title}</strong>
+                <span>{item.summary}</span>
+              </span>
+              <span class="expand"><Icon name="arrow" size={20}/></span>
+            </summary>
+            <div class="detail">
+              <p>{item.detail}</p>
+              <a class="ref" href={'#'+role.id}>{role.title} · {role.company}<Icon name="arrow" size={16}/></a>
+            </div>
+          </details>
+        })}
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      {cv.companies.map(company=>
+        <article>
+          <h3>{company.name}</h3>
+          <div>{company.roles.map(role=>
+            <div id={role.id} class="role">
+              <div class="row"><h4>{role.title}</h4><span>{role.dates}</span></div>
+              {role.highlights.map(line=><p>{line}</p>)}
+              {role.work && <a class="ref" href={'#'+role.work}>{cv.work.find(item=>item.id===role.work).title}<Icon name="arrow" size={17}/></a>}
+            </div>
+          )}</div>
+        </article>
+      )}
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      {cv.skills.map(skill=><a class="skill" href={'#'+skill.target}>
+        <strong>{skill.title}</strong><span>{skill.description}</span><Icon name="arrow"/>
+      </a>)}
+    </section>
+    <section id="education">
+      <h2>Education and languages</h2>
+      {cv.education.map(e=><div class="row degree"><div><h3>{e.title}</h3>{e.institution}</div><span>{e.dates}</span></div>)}
+      <p><strong>Languages</strong> · {cv.languages}</p>
+    </section>
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="flex flex-wrap gap-x-8 gap-y-3">
+        {cv.profiles.map(p=><a class="ref" href={p.url}><Icon name={p.icon}/>{p.label}<Icon name="external" size={15}/></a>)}
+        <a class="ref top" href="#overview">Back to top<Icon name="up" size={16}/></a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const theme = document.querySelector<HTMLButtonElement>('#theme')!;
+    const menu = document.querySelector<HTMLButtonElement>('#menu')!;
+    const links = document.querySelectorAll<HTMLAnchorElement>('nav a');
+    const sections = document.querySelectorAll('main > section');
+    theme.setAttribute('aria-pressed',String(root.dataset.theme==='dark'));
+    theme.onclick = () => {
+      root.dataset.theme = root.dataset.theme==='dark' ? 'light' : 'dark';
+      theme.setAttribute('aria-pressed',String(root.dataset.theme==='dark'));
+      try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+    };
+    document.querySelector('#print')!.addEventListener('click',()=>window.print());
+    function toggleMenu(open:boolean) {
+      menu.setAttribute('aria-expanded',String(open));
+      document.querySelector('nav')!.classList.toggle('visible-menu', open);
+    }
+    menu.onclick = ()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
+    document.addEventListener('click',e=>{
+      if (!(e.target instanceof Node && menu.contains(e.target))) toggleMenu(false);
+    });
+    document.addEventListener('keydown',e=>{
+      if (e.key==='Escape' && menu.getAttribute('aria-expanded')==='true') {toggleMenu(false);menu.focus();}
+    });
+    function reveal() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target instanceof HTMLDetailsElement) target.open = true;
+    }
+    window.addEventListener('hashchange', reveal);
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
+      const item = document.getElementById(a.hash.slice(1));
+      if (item instanceof HTMLDetailsElement) item.open = true;
+    }));
+    reveal();
+    function highlight() {
+      let active = sections[0].id;
+      for (const section of sections) if (section.getBoundingClientRect().top <= 115) active = section.id;
+      if (window.innerHeight+window.scrollY >= root.scrollHeight-2) active=location.hash==='#education'?'education':'contact';
+      for(const link of links) {
+        if(link.hash==='#'+active) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    window.addEventListener('scroll',highlight,{passive:true});
+    window.addEventListener('hashchange',highlight);
+    highlight();
+  </script>
+</body>
+</html>
