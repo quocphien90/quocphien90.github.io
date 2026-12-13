@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#194d40"/><path fill="#fffaf0" d="M8 10h11c10 0 10 14-1 14h-3v7h3v2H8v-2h3V12H8zm7 2v10h2c7 0 7-10 0-10zm9 13c5-2 6-9 2-13 13-1 13 14 2 14v5h3v2H21v-2h3zm4-10v9c6-1 6-9 0-9"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#fffde6"/><stop offset=".5" stop-color="#e2ffee"/>
+      <stop offset=".55" stop-color="#7ca98f"/><stop offset="1" stop-color="#e4ffde"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="24" r="22" fill="#091912" stroke="#8dda97" stroke-width="2"/>
+  <g transform="translate(5 0) skewX(-12)" fill="url(#steel)" fill-rule="evenodd">
+    <path id="letter" d="M10 12h12l2 3v10l-3 3h-6v7l-5 4zm5 5v6h4v-6Z"/>
+    <use href="#letter" x="15"/>
+  </g>
+</svg>

@@ -1,0 +1,253 @@
+/* The cinematic cover is screen-only. Light mode and print use the paper layout. */
+@media screen {
+  [data-theme=dark] {
+    color-scheme:dark;
+    --paper:#070c0a;
+    --panel:#0d1511;
+    --ink:#f5f6ec;
+    --body:#c8d1cc;
+    --muted:#a1b3a7;
+    --green:#a6ed9a;
+    --gold:#e4c586;
+    --line:#2a3d30;
+    --display:"Barlow Condensed","Arial Narrow",sans-serif;
+
+    main.wrap {width:100%;overflow:clip}
+    main section {width:min(1176px,88%);margin-inline:auto}
+    .wrap {width:min(1176px,88%)}
+    header {
+      border-color:#a7bc7f38;
+      background:#060b09f7;
+      box-shadow:0 2px 26px #0004;
+    }
+    .brand,.print,.profiles a,h1,h2 {
+      font-family:var(--display);
+      text-transform:uppercase;
+      font-weight:700;
+    }
+    .brand {font-size:21px;letter-spacing:.055em}
+    .brand img {width:43px}
+    nav a {color:#c0ccc3}
+    nav [aria-current] {color:var(--green)}
+    nav [aria-current]:after {
+      height:2px;
+      background:linear-gradient(90deg,transparent,#9af897 30% 70%,transparent);
+      box-shadow:0 0 10px #6bfa7661;
+    }
+    .icon-button {color:#d7dfd7}
+    .icon-button:hover {color:var(--green)}
+    .print,.profiles a {
+      border:1px solid #7ba784;
+      color:#dff8de;
+      border-radius:3px;
+      background:linear-gradient(115deg,#1c3528b3,#0b1610de);
+      padding:9px 20px;
+      letter-spacing:.09em;
+      font-size:16px;
+      line-height:1.35;
+      transition:color .18s,background .18s,box-shadow .18s;
+    }
+    .print:hover,.profiles a:hover {color:white;border-color:var(--green);box-shadow:0 0 20px #64e69129}
+    .profiles a {padding:12px 23px;gap:11px}
+    .profiles svg:last-child {color:inherit;opacity:.85}
+    .profiles a:first-child {
+      color:#09180d;
+      border-color:#d6ffca;
+      background:linear-gradient(115deg,#bcf6a9,#85d88a);
+      box-shadow:0 0 25px #59da641f;
+    }
+    .profiles a:first-child:hover {background:#d7ffc8;box-shadow:0 0 22px #93fa8559}
+    #overview {
+      display:flex;
+      isolation:isolate;
+      position:relative;
+      padding:54px 0 64px;
+      min-height:clamp(510px,40vw,594px);
+      border:0;
+    }
+    #overview:before {
+      content:'';
+      position:absolute;
+      inset:0 calc(50% - 50vw);
+      z-index:-2;
+      background:radial-gradient(ellipse at 48% 44%,#17351c9c,transparent 70%),
+                 linear-gradient(108deg,#080e0b,#06100a 52%,#0c1e13);
+    }
+    .skyline {display:none}
+    .artwork {
+      position:absolute;
+      z-index:-1;
+      display:flex;
+      align-items:center;
+      width:min(61vw,850px);
+      height:100%;
+      left:41%;
+      top:0;
+      pointer-events:none;
+      mask-image:linear-gradient(90deg,transparent,#0003 8%,black 28% 91%,transparent);
+    }
+    .artwork img {
+      width:100%; height:auto;
+      mask-image:linear-gradient(180deg,transparent,black 14% 83%,#000b 94%,transparent);
+    }
+    .intro {width:52%}
+    .location {
+      margin:0 0 12px;
+      color:var(--gold);
+      text-transform:uppercase;
+      font-size:12px;
+      font-weight:650;
+      letter-spacing:.17em;
+      gap:11px;
+    }
+    .location span {height:3px;width:3px;background:currentColor;transform:rotate(45deg)}
+    h1 {
+      width:fit-content;
+      margin:0 0 14px -2px;
+      padding-right:.04em;
+      font-weight:800;
+      font-size:clamp(72px,7.85vw,108px);
+      line-height:1.06;
+      letter-spacing:.015em;
+      transform:skew(-7deg);
+      color:transparent;
+      background:linear-gradient(176deg,#a7b9ab 0%,#fffef2 29%,#f7ffef 43%,#a6b7aa 60%,#e6f1df 77%,#829a8c 96%);
+      background-clip:text;
+      -webkit-text-stroke:.6px #ffffeebd;
+    }
+    .job {font-weight:500;letter-spacing:-.04em;font-size:clamp(20px,1.8vw,25px)}
+    .bio {max-width:490px;margin:21px 0 30px;font-size:17px}
+    section {padding:48px 0 56px;border-color:#253229}
+    #selected-work {position:relative;padding-top:41px}
+    #selected-work:before {
+      content:'';
+      position:absolute;
+      inset:0 calc(50% - 50vw) auto;
+      height:1px;
+      background:linear-gradient(90deg,transparent,#b69b5f66,#8fe7768f,#b69b5f66,transparent);
+    }
+    h2 {
+      display:flex;align-items:center;gap:17px;
+      font-size:clamp(36px,3.15vw,44px);
+      line-height:1.08;
+      letter-spacing:.045em;
+      margin-bottom:29px;
+    }
+    h2:before {
+      content:'';
+      flex:none;
+      width:7px;
+      height:.77em;
+      margin:3px 6px 0 5px;
+      transform:skewX(-17deg);
+      background:linear-gradient(#eae1aa,#a98a47);
+      box-shadow:5px 0 var(--paper),7px 0 #b7965b;
+    }
+    h2:after {
+      content:'';flex:1;
+      min-width:0;height:1px;margin:5px 0 0 8px;
+      background:linear-gradient(90deg,#5c684e,transparent);
+    }
+    .cards {gap:20px}
+    .cards:not(:has(details[open])) {align-items:stretch}
+    details:not([open]) summary {height:100%}
+    details {
+      background:linear-gradient(116deg,#14251b 0%,#101a14 42%,#0b110e 100%);
+      border:1px solid #344938;
+      border-radius:5px;
+      box-shadow:inset 0 1px #e5ffd707;
+      transition:border-color .2s,box-shadow .2s;
+    }
+    details:hover,details[open],details:target {
+      border-color:#729973;
+      box-shadow:inset 0 0 28px #72e2750a,0 4px 20px #0003;
+    }
+    summary {padding:26px 25px;gap:20px}
+    details:nth-child(odd) .tile, details:nth-child(even) .tile {
+      width:52px;height:52px;
+      border-radius:50%;
+      background:radial-gradient(#223e29,#101c14);
+      border:1px solid #628662;
+      box-shadow:inset 0 0 0 3px #101c14,inset 0 0 0 4px #49604480;
+      color:var(--green);
+    }
+    details:nth-child(even) .tile {
+      background:radial-gradient(#372f1e,#171910);
+      border-color:#8a7449;
+      box-shadow:inset 0 0 0 3px #1d1a10,inset 0 0 0 4px #72593478;
+      color:var(--gold);
+    }
+    .card-text {color:#b8c6bc}
+    .card-text strong {font-size:21px;letter-spacing:-.035em;margin-bottom:7px}
+    .expand {color:var(--green)}
+    .role:before {border-radius:1px;transform:rotate(45deg);background:var(--gold)}
+    .row>span {color:var(--gold)}
+    .skill svg {color:var(--green)}
+    @media (max-width:1080px) {
+      .wrap,main section {width:91%}
+      .brand {font-size:19px;gap:9px}
+      .print {padding:9px 14px}
+      summary {padding:22px 17px;gap:14px}
+      .card-text strong {font-size:19px}
+      .cards details .tile {width:44px;height:44px}
+      .bio {font-size:16px}
+      .artwork {width:65vw;left:41%}
+      .bio {max-width:95%}
+    }
+    @media (max-width:960px) {
+      .artwork {width:65vw;left:41%;mask-image:linear-gradient(90deg,transparent 5%,black 34%)}
+      .job {font-size:18px}
+      .intro {width:53%}
+      .location {letter-spacing:.11em;font-size:11px;gap:7px}
+      h1 {font-size:8vw}
+      #overview {padding:40px 0;min-height:455px}
+      .bio {margin:16px 0 22px}
+      .profiles a {padding:11px 17px}
+    }
+    @media (max-width:767px) {
+      .wrap,main section {width:89%}
+      .brand {font-size:17px;letter-spacing:.04em}
+      .brand img {width:36px}
+      .print {font-size:14px;padding:8px 12px}
+      #overview {display:block;min-height:0;padding:0 0 35px}
+      .artwork {
+        position:relative;
+        height:auto;width:100vw;
+        left:calc(50% - 50vw);
+        mask-image:none;
+        margin-bottom:10px;
+      }
+      .artwork img {
+        max-height:465px;
+        object-fit:cover;
+        object-position:center 30%;
+        mask-image:linear-gradient(180deg,#000a,black 12% 82%,transparent);
+      }
+      .intro {width:100%}
+      .location {font-size:11px;letter-spacing:.1em}
+      h1 {font-size:clamp(51px,14vw,82px);margin:0 0 10px}
+      .job {font-size:clamp(16px,4.55vw,21px);text-wrap:balance}
+      .bio {max-width:100%}
+      .profiles a {font-size:15px;gap:8px}
+      section,#selected-work {padding:32px 0}
+      h2 {font-size:32px;gap:12px;margin-bottom:22px}
+      .cards {gap:13px}
+      summary {padding:20px 16px;gap:12px}
+      .cards details .tile {width:40px;height:40px}
+      .tile svg {width:21px}
+      .card-text strong {font-size:18px}
+    }
+    @media (max-width:375px) {
+      .brand {font-size:15px;gap:6px;white-space:nowrap}
+      .brand img {width:31px}
+      .icon-button {width:32px}
+      .location {font-size:10px;letter-spacing:.07em}
+      .profiles a {padding:10px 13px}
+      .print {padding:8px 8px;white-space:nowrap}
+      h2 {font-size:27px}
+    }
+  }
+}
+@media (forced-colors:active) {
+  [data-theme=dark] h1 {color:CanvasText;filter:none;-webkit-text-stroke:0}
+}

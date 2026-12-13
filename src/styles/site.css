@@ -2,18 +2,12 @@
 :root {
   --paper:#faf9f5; --panel:#fffefa; --ink:#172e29; --body:#475551;
   --muted:#5e6c67; --line:#dcded6; --green:#23664f; --sun:#f1b584;
-  --display:"Newsreader Variable",Georgia,serif;
+  --display:Georgia,serif;
   font:16px/1.6 "DM Sans Variable",Arial,sans-serif;
   color:var(--body); background:var(--paper);
   scroll-padding-top:98px;
 }
-@media screen {
-  [data-theme=dark] {
-    color-scheme:dark;
-    --paper:#122420; --panel:#182e29; --ink:#f4f1e7; --body:#c9d6d1;
-    --muted:#adc0b8; --line:#375149; --green:#87d9b2; --sun:#965039;
-  }
-}
+.artwork {display:none}
 .wrap {width:min(1100px,88%);margin-inline:auto}
 button,summary {cursor:pointer}
 button,a,summary {touch-action:manipulation}
@@ -43,12 +37,12 @@ h2 {font-size:clamp(37px,3.3vw,46px);margin-bottom:26px}
 .job a {color:var(--green);font-weight:660}
 .job a:hover,.ref:hover {text-decoration:underline;text-underline-offset:4px}
 .location {font-size:14px;margin-top:11px;color:var(--muted)}
+[data-theme=light] .location span:before {content:"·"}
 .bio {max-width:490px;font-size:17px;line-height:1.7;margin:23px 0 26px}
 .profiles a {font-weight:610;font-size:14px;border:1px solid var(--line);padding:9px 16px;border-radius:8px;background:var(--panel);color:var(--ink)}
 .profiles svg:last-child {color:var(--muted);margin-left:3px}
 .profiles a:hover {border-color:var(--green);color:var(--green)}
 .skyline {color:#234f43;width:100%;height:auto}
-[data-theme=dark] .skyline {color:#b2d4c5}
 .cards {gap:18px;align-items:start}
 details {border:1px solid var(--line);border-radius:15px;background:var(--panel);transition:border-color .2s}
 details:hover,details[open],details:target {border-color:color-mix(in srgb,var(--green) 64%,var(--line))}
@@ -145,6 +139,7 @@ h4,.degree h3 {font-size:19px;letter-spacing:-.35px}
   h2 {font-size:20pt;margin:0 0 8pt}
   .job {font-size:13pt}
   .location,.row>span {font-size:9pt;margin-top:3pt}
+  .location span:before {content:"·"}
   .bio {margin:7pt 0;max-width:none;font-size:10pt;line-height:1.4}
   .profiles {display:block}
   .profiles a {display:block;font-size:9pt;padding:0;border:0}

@@ -1,7 +1,9 @@
 ---
 import '@fontsource-variable/dm-sans';
-import '@fontsource-variable/newsreader';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '@fontsource/barlow-condensed/latin-800.css';
 import '../styles/site.css';
+import '../styles/emerald.css';
 import Icon from '../components/Icon.astro';
 import Skyline from '../components/Skyline.astro';
 import { Content, frontmatter as cv } from '../content/cv.md';
@@ -12,7 +14,7 @@ const href = label => '#' + label.toLowerCase().replaceAll(' ', '-');
 const title = cv.name + ' · ' + current.roles[0].title + ' at ' + current.name;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,7 +23,7 @@ const title = cv.name + ' · ' + current.roles[0].title + ' at ' + current.name;
   <link rel="canonical" href={Astro.site} />
   <link rel="icon" href="/mark.svg" type="image/svg+xml" />
   <script is:inline>
-    try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+    try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
   </script>
 </head>
 <body>
@@ -41,10 +43,13 @@ const title = cv.name + ' · ' + current.roles[0].title + ' at ' + current.name;
   </header>
   <main class="wrap">
     <section id="overview" tabindex="-1" class="grid items-center">
-      <div>
+      <div class="artwork" aria-hidden="true">
+        <img src="/emblem.webp" width="1536" height="1024" alt="" fetchpriority="high" />
+      </div>
+      <div class="intro">
+        <p class="location flex items-center gap-2"><Icon name="location" size={16}/>{cv.location}<span></span>{cv.workMode}</p>
         <h1>{cv.name}</h1>
         <p class="job">{current.roles[0].title} at <a href="#engineering-manager">{current.name}</a></p>
-        <p class="location flex items-center gap-2"><Icon name="location" size={16}/>{cv.location}<span>·</span>{cv.workMode}</p>
         <div class="bio"><Content /></div>
         <div class="profiles flex gap-3">
           {cv.profiles.map(p=><a href={p.url} class="flex items-center gap-2"><Icon name={p.icon} size={18}/>{p.label}<Icon name="external" size={14}/></a>)}
@@ -60,7 +65,7 @@ const title = cv.name + ' · ' + current.roles[0].title + ' at ' + current.name;
           const role = roles.find(r=>r.work===item.id);
           return <details id={item.id}>
             <summary>
-              <span class="tile"><Icon name={item.icon} size={24}/></span>
+              <span class="tile"><Icon name={item.icon} size={25}/></span>
               <span class="card-text">
                 <strong>{item.title}</strong>
                 <span>{item.summary}</span>
